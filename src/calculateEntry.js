@@ -2,7 +2,7 @@ const { prices } = require('../data/zoo_data');
 const data = require('../data/zoo_data');
 
 function countEntrants(entrants) {
-  const quantidadeVisitantes = {child: 0, adult: 0, senior: 0};
+  const quantidadeVisitantes = { child: 0, adult: 0, senior: 0 };
 
   entrants.forEach((visitantes) => {
     if (visitantes.age < 18) {
