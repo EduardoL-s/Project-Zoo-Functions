@@ -21,4 +21,10 @@ describe('Testes da função HandlerElephants', () => {
   it('Retorna null se o parametro passado não constar no banco de dados dos elefantes', () => {
     expect(handlerElephants('peso')).toBeNull();
   });
+  it('Retorna a localização do habitat dos elefantes ao passar location como parâmetro', () => {
+    expect(handlerElephants('location')).toBe('NW');
+  });
+  it('Retorna a popularidade dos elefantes ao passar popularity como parâmetro', () => {
+    expect(handlerElephants('popularity')).toBe(5);
+  });
 });
