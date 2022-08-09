@@ -1,40 +1,37 @@
 const data = require('../data/zoo_data');
+const { species } = require('../data/zoo_data');
+const { hours } = require('../data/zoo_data');
 
-const especiesHorarios = {
-  Tuesday: {
-    officeHour: 'Open from 8am until 6pm',
-    exhibition: ['lions', 'tigers', 'bears', 'penguins', 'elephants', 'giraffes'],
-  },
-  Wednesday: {
-    officeHour: 'Open from 8am until 6pm',
-    exhibition: ['tigers', 'bears', 'penguins', 'otters', 'frogs', 'giraffes'],
-  },
-  Thursday: {
-    officeHour: 'Open from 10am until 8pm',
-    exhibition: ['lions', 'otters', 'frogs', 'snakes', 'giraffes'],
-  },
-  Friday: {
-    officeHour: 'Open from 10am until 8pm',
-    exhibition: ['tigers', 'otters', 'frogs', 'snakes', 'elephants', 'giraffes'],
-  },
-  Saturday: {
-    officeHour: 'Open from 8am until 10pm',
-    exhibition: ['lions', 'tigers', 'bears', 'penguins', 'otters', 'frogs', 'snakes', 'elephants'],
-  },
-  Sunday: {
-    officeHour: 'Open from 8am until 8pm',
-    exhibition: ['lions', 'bears', 'penguins', 'snakes', 'elephants'],
-  },
-  Monday: {
-    officeHour: 'CLOSED',
-    exhibition: 'The zoo will be closed!',
-  },
-};
+function semana(dia) {
+  if (dia === 'Monday') {
+    return {
+      officeHour: 'CLOSED',
+      exhibition: 'The zoo will be closed!',
+    };
+  }
+
+  return {
+    officeHour: `Open from ${hours[dia].open}am until ${hours[dia].close}pm`,
+    exhibition: species.filter((especies) => especies.availability.includes(dia))
+      .map((especies) => especies.name),
+  };
+}
 
 function getSchedule(scheduleTarget) {
-  if (getSchedule() === undefined) {
-    return especiesHorarios;
+  if (species.map((especie) => especie.name).includes(scheduleTarget)) {
+    return species.find((specie) => specie.name === scheduleTarget).availability;
   }
+
+  if (Object.keys(hours).includes(scheduleTarget)) {
+    const cronograma = {};
+    cronograma[scheduleTarget] = semana(scheduleTarget);
+    return cronograma;
+  }
+
+  return Object.keys(hours).reduce((acc, curr) => {
+    acc[curr] = semana(curr);
+    return acc;
+  }, {});
 }
 
 module.exports = getSchedule;
